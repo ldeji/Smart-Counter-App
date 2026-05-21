@@ -1,0 +1,166 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background-color: rgb(8, 42, 62);
+    font-family: Arial, Helvetica, sans-serif;
+    padding-top: 20px;
+}
+
+/* ===== TICKER WRAPPER ===== */
+.ticker-wrapper {
+    width: 45%;
+    overflow: hidden;
+
+    background: linear-gradient(135deg, #cd7a22, #ef0d0df5);
+
+    border-radius: 12px;
+
+    padding: 15px 0;
+
+    margin-bottom: 20px; /* creates space below ticker */
+
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+/* ===== MOVING TICKER ===== */
+.ticker {
+    display: flex;
+    width: max-content;
+    gap: 90px;
+    animation: tickerMove 12s linear infinite;
+}
+
+.ticker h1 {
+    color: white;
+    font-size: 1.1rem;
+    white-space: nowrap;
+}
+
+/* ANIMATION  */
+@keyframes tickerMove {
+  0% {
+    transform: translateX(0);
+  }
+
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+/* ===== MAIN CONTAINER ===== */
+#container {
+    width: 45%;
+    min-height: 45vh;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 25px;
+
+    margin-bottom: 20px;
+
+    padding: 30px;
+
+    background-color: white;
+
+    border: 2px solid black;
+    border-radius: 12px;
+
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+/* ===== BAR ===== */
+.foodInfo {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.foodInfo img {
+    width: 180px;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 12px;
+}
+
+.foodInfo img:hover {
+    transform: scale(1.07);
+    transition: 0.3s ease;
+}
+
+.textDisplay {
+    font-size: 5rem;
+    font-weight: bold;
+}
+
+.priceDisplay {
+    font-size: 2rem;
+    color: #cd7a22;
+    font-weight: bold;
+}
+
+/* ===== BUTTONS ===== */
+.btn {
+    width: 100%;
+
+    display: flex;
+    gap: 15px;
+}
+
+.btn button {
+    flex: 1;
+
+    border: none;
+    padding: 0.8rem 1rem;
+
+    background-color: orange;
+    color: white;
+
+    border-radius: 10px;
+
+    font-size: 1rem;
+    cursor: pointer;
+
+    transition: 0.3s ease;
+}
+
+.btn button:hover {
+    opacity: 80%;
+}
+
+.btn button:active {
+    scale: 0.95;
+}
+/* ===== MOBILE ===== */
+@media (max-width: 768px) {
+
+    .ticker-wrapper,
+    #container {
+        width: 95%;
+    }
+
+    .ticker h1 {
+        font-size: 0.95rem;
+    }
+
+    .foodInfo {
+        flex-direction: column;
+    }
+
+    .textDisplay {
+        font-size: 3.5rem;
+    }
+
+    .btn {
+        flex-direction: column;
+    }
+}
